@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order complete{% endblock %}
+{% block content %}<section class="hero"><p class="eyebrow">ORDER CONFIRMED</p><h1>Thank you for trying CloudCart!</h1>
+<p>Your demo order total was ₹{{ "{:,}".format(total) }}.</p><p><strong>Portfolio demo:</strong> no payment was collected and no real order was placed.</p>
+<a class="button-link" href="{{ url_for('index') }}">Continue shopping</a></section>{% endblock %}

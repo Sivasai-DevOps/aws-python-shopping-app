@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow">WELCOME TO CLOUDCART</p><h1>Good finds. Simple shopping.</h1><p>Explore our demo catalogue and add items to your cart.</p></section>
+<h2>Featured products</h2><div class="grid">
+{% for product in products %}<article class="product"><div class="product-icon">{{ product.emoji }}</div>
+<h3>{{ product.name }}</h3><p>{{ product.description }}</p><strong>₹{{ "{:,}".format(product.price) }}</strong>
+<form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button>Add to cart</button></form></article>{% endfor %}
+</div>{% endblock %}
